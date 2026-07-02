@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "osf-agentkit"
+version = "0.1.1"
+description = "Coinbase AgentKit action provider for OSF (Open Source Filings): provenance-stamped sanctions, entity, and CVE data for AI agents, paid per call over x402 (USDC on Base)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Corey Gallant" }]
+keywords = [
+    "x402",
+    "agentkit",
+    "coinbase",
+    "ai-agents",
+    "sanctions",
+    "ofac",
+    "kyb",
+    "kyc",
+    "cve",
+    "entity-resolution",
+    "provenance",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "coinbase-agentkit>=0.7.0",
+    "x402>=1.0.0,<2.0.0",
+    # coinbase-agentkit imports the synchronous solana.rpc.api.Client, which was
+    # removed in solana 0.40.0. cdp-sdk / coinbase-agentkit only require
+    # solana>=0.36.6 (no upper bound), so a fresh install otherwise pulls 0.40.0
+    # and fails to import. Cap solana below 0.40 so the package imports cleanly.
+    "solana>=0.36.6,<0.40",
+]
+
+[project.urls]
+Homepage = "https://api.osf-master-server.com"
+Source = "https://github.com/onefreeman1337/osf-agentkit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["osf_agentkit"]
+
+[tool.hatch.build.targets.sdist]
+include = ["osf_agentkit", "README.md", "LICENSE"]
